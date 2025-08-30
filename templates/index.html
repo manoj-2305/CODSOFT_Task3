@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Captioning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-image"></i>
+                <span>AI Caption</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" data-section="home">Home</a>
+                <a href="#" class="nav-link" data-section="about">About</a>
+                <button class="nav-link history-toggle" id="historyToggle">
+                    <i class="fas fa-history"></i>
+                    <span>History</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Chat History Sidebar -->
+        <aside class="history-sidebar" id="historySidebar">
+            <div class="history-header">
+                <h3>Caption History</h3>
+                <button class="clear-history" id="clearHistory">
+                    <i class="fas fa-trash"></i>
+                    Clear All
+                </button>
+            </div>
+            <div class="history-list" id="historyList">
+                <!-- History items will be dynamically added here -->
+            </div>
+        </aside>
+
+        <!-- Home Section -->
+        <section id="home-section" class="section active">
+            <div class="caption-container">
+                <div class="caption-header">
+                    <div class="caption-header-top">
+                        <div class="caption-title">
+                            <i class="fas fa-image"></i>
+                            <h1>AI Image Captioning</h1>
+                        </div>
+                    </div>
+                    <div class="caption-subtitle">
+                        <p>Upload an image and get AI-generated captions instantly</p>
+                    </div>
+                </div>
+                
+                <div class="upload-section">
+                    <form id="uploadForm" enctype="multipart/form-data" class="upload-form">
+                        <div class="file-input-container">
+                            <input type="file" id="imageInput" accept="image/*" required>
+                            <label for="imageInput" class="file-input-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Choose an image</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="upload-btn">
+                            <i class="fas fa-magic"></i>
+                            Generate Caption
+                        </button>
+                    </form>
+                </div>
+
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <h3>Uploaded Image</h3>
+                    <div class="image-preview" id="imagePreview"></div>
+                </div>
+
+                <div class="result-section" id="resultSection" style="display: none;">
+                    <h3>Generated Caption</h3>
+                    <div class="caption-display" id="captionDisplay"></div>
+                    <button class="save-btn" id="saveBtn">
+                        <i class="fas fa-save"></i>
+                        Save to History
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about-section" class="section" style="display: none;">
+            <div class="about-container">
+                <h2>About AI Image Captioning</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Welcome to our AI-powered image captioning service! This intelligent system uses advanced computer vision and natural language processing to generate accurate and descriptive captions for your images.</p>
+                        <p>Our captioning system can:</p>
+                        <ul>
+                            <li>Analyze images and identify objects, people, and scenes</li>
+                            <li>Generate natural language descriptions</li>
+                            <li>Provide context-aware captions</li>
+                            <li>Handle various image types and formats</li>
+                            <li>Work with both simple and complex images</li>
+                        </ul>
+                        <p>Powered by state-of-the-art BLIP (Bootstrapping Language-Image Pre-training) technology, our system provides high-quality captions that accurately describe your images.</p>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <i class="fas fa-brain"></i>
+                            <h3>AI Powered</h3>
+                            <p>Advanced computer vision algorithms</p>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-bolt"></i>
+                            <h3>Fast Processing</h3>
+                            <p>Quick caption generation</p>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Secure</h3>
+                            <p>Your privacy is protected</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Image Captioning</h3>
+                    <p>Transform your images into descriptive captions with AI technology.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#" data-section="home">Home</a>
+                    <a href="#" data-section="about">About</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Image Captioning. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
